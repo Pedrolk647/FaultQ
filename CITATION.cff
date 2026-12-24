@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+title: "FaultQ: Interactive High-Performance Benchmarking Suite for Quantum Error Correction and Real-Time Decoding"
+message: "If you use FaultQ in academic or engineering work, please cite it using the metadata below."
+type: software
+authors:
+  - given-names: "Pedro"
+    family-names: "Luís"
+repository-code: "https://github.com/Pedrolk647/FaultQ"
+url: "https://github.com/Pedrolk647/FaultQ"
+license: Apache-2.0
+version: "0.1.0-dev"
+date-released: "2026-12-24"
+keywords:
+  - quantum error correction
+  - fault-tolerant quantum computing
+  - surface code
+  - union-find decoder
+  - sliding-window decoding
+  - tail latency benchmarking
+  - randomized benchmarking
+  - C++20

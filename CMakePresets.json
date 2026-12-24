@@ -1,0 +1,65 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 24,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "debug",
+      "displayName": "Debug (C++ Tests)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "FAULTQ_BUILD_PYTHON": "OFF",
+        "FAULTQ_BUILD_TESTS": "ON",
+        "FAULTQ_BUILD_BENCHMARKS": "OFF"
+      }
+    },
+    {
+      "name": "release-simd",
+      "displayName": "Release + Native SIMD + Benchmarks",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/release-simd",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "FAULTQ_BUILD_PYTHON": "OFF",
+        "FAULTQ_BUILD_TESTS": "ON",
+        "FAULTQ_BUILD_BENCHMARKS": "ON",
+        "FAULTQ_ENABLE_NATIVE_SIMD": "ON"
+      }
+    },
+    {
+      "name": "asan-ubsan",
+      "displayName": "AddressSanitizer + UBSan (Linux/macOS)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/asan-ubsan",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+        "FAULTQ_BUILD_PYTHON": "OFF",
+        "FAULTQ_BUILD_TESTS": "ON",
+        "CMAKE_CXX_FLAGS": "-fsanitize=address,undefined -fno-omit-frame-pointer",
+        "CMAKE_EXE_LINKER_FLAGS": "-fsanitize=address,undefined"
+      }
+    }
+  ],
+  "buildPresets": [
+    { "name": "debug", "configurePreset": "debug" },
+    { "name": "release-simd", "configurePreset": "release-simd" },
+    { "name": "asan-ubsan", "configurePreset": "asan-ubsan" }
+  ],
+  "testPresets": [
+    {
+      "name": "debug",
+      "configurePreset": "debug",
+      "output": { "outputOnFailure": true }
+    },
+    {
+      "name": "asan-ubsan",
+      "configurePreset": "asan-ubsan",
+      "output": { "outputOnFailure": true }
+    }
+  ]
+}

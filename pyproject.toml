@@ -1,0 +1,84 @@
+[build-system]
+requires = ["scikit-build-core>=0.10", "nanobind>=2.4"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "faultq"
+version = "0.1.0.dev0"
+description = "Interactive high-performance benchmarking platform for QEC circuits and real-time decoders."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+authors = [{ name = "Pedro Luís" }]
+keywords = ["quantum-computing", "qec", "surface-code", "benchmarking", "union-find"]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: C++",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.13",
+]
+
+[project.optional-dependencies]
+qec = [
+    "stim>=1.14",
+    "sinter>=1.14",
+    "pymatching>=2.2",
+]
+studio = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "pydantic>=2.9",
+]
+dev = [
+    "faultq[qec,studio]",
+    "pytest>=8.3",
+    "pytest-benchmark>=4.0",
+    "hypothesis>=6.112",
+    "ruff>=0.7",
+    "mypy>=1.13",
+    "qiskit>=1.2",
+    "qiskit-aer>=0.15",
+]
+
+[project.urls]
+Homepage = "https://github.com/Pedrolk647/FaultQ"
+Repository = "https://github.com/Pedrolk647/FaultQ"
+Issues = "https://github.com/Pedrolk647/FaultQ/issues"
+
+[tool.scikit-build]
+minimum-version = "build-system.requires"
+wheel.packages = ["python/faultq"]
+cmake.args = [
+    "-DFAULTQ_BUILD_PYTHON=ON",
+    "-DFAULTQ_BUILD_TESTS=OFF",
+    "-DFAULTQ_BUILD_BENCHMARKS=OFF",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra -q"
+markers = [
+    "slow: long Monte Carlo threshold sweeps",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["python", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "NPY"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+mypy_path = "python"
+packages = ["faultq"]

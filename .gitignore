@@ -1,0 +1,49 @@
+# Build & CMake
+build/
+out/
+_skbuild/
+*.o
+*.obj
+*.so
+*.pyd
+*.dll
+*.dylib
+*.a
+*.lib
+*.exe
+CMakeUserPresets.json
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+dist/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+htmlcov/
+.coverage
+
+# Frontend (FaultQ Studio)
+studio/node_modules/
+studio/dist/
+studio/.vite/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local Portuguese planning docs (keep public repo in English)
+Informações gerais/
+
+# Benchmark raw outputs (keep committed reference datasets under results/published/)
+results/*.csv
+results/*.json
+results/*.pdf
+!results/published/**

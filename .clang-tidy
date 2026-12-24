@@ -1,0 +1,12 @@
+Checks: >
+  -*,
+  bugprone-*,
+  -bugprone-easily-swappable-parameters,
+  modernize-*,
+  -modernize-use-trailing-return-type,
+  performance-*,
+  readability-const-return-type,
+  readability-redundant-control-flow
+WarningsAsErrors: ''
+HeaderFilterRegex: 'cpp/include/faultq/.*'
+FormatStyle: file
